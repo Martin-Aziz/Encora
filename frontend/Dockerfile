@@ -8,6 +8,7 @@ COPY next.config.mjs ./
 COPY postcss.config.mjs ./
 COPY tailwind.config.ts ./
 COPY next-env.d.ts ./
+COPY public ./public
 COPY src ./src
 
 RUN npm install
