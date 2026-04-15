@@ -1,0 +1,16 @@
+{
+  "name": "encora",
+  "private": true,
+  "workspaces": [
+    "frontend",
+    "common"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace @encora/frontend",
+    "build": "npm run build --workspace @encora/frontend",
+    "lint": "npm run lint --workspace @encora/frontend",
+    "test": "npm run test --workspace @encora/frontend",
+    "typecheck": "npm run typecheck --workspace @encora/frontend",
+    "go:test": "cd backend && go test ./..."
+  }
+}
