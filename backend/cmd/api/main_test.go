@@ -1,7 +1,17 @@
 package main
 
-import "testing"
+import (
+	"bytes"
+	"strings"
+	"testing"
+)
 
-func TestPlaceholder(t *testing.T) {
-	t.Run("backend package compiles", func(t *testing.T) {})
+func TestNewLoggerUsesRequestedLevel(t *testing.T) {
+	var buffer bytes.Buffer
+	logger := newLogger(&buffer, "debug")
+	logger.Debug("hello")
+
+	if !strings.Contains(buffer.String(), `"level":"DEBUG"`) {
+		t.Fatalf("expected debug log output, got %q", buffer.String())
+	}
 }

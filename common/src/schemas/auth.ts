@@ -14,16 +14,22 @@ export const passwordSchema = z
   .regex(/[0-9]/, 'Password must include a number')
   .regex(/[^A-Za-z0-9]/, 'Password must include a special character');
 
+export const signInSchema = z.object({
+  username: usernameSchema,
+  password: z.string().min(1, 'Password is required')
+});
+
 export const signUpSchema = z
   .object({
     username: usernameSchema,
     password: passwordSchema,
-    confirmPassword: z.string(),
-    email: z.string().email().optional().or(z.literal(''))
+    confirmPassword: z.string().min(1, 'Confirm your password'),
+    email: z.string().email('Enter a valid email address').optional().or(z.literal(''))
   })
   .refine((value) => value.password === value.confirmPassword, {
     message: 'Passwords do not match',
     path: ['confirmPassword']
   });
 
+export type SignInInput = z.infer<typeof signInSchema>;
 export type SignUpInput = z.infer<typeof signUpSchema>;

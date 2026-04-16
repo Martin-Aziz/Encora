@@ -2,11 +2,17 @@
 
 ## Status
 
-The implementation currently exposes a single runtime endpoint.
+The implementation currently exposes a single runtime endpoint for liveness checks.
+
+All future routes should use typed request validation and structured error responses at the application boundary.
 
 ## GET /health
 
 Returns service liveness for container and deployment checks.
+
+### Response Codes
+
+- `200 OK` - service is healthy
 
 ### Response
 
@@ -19,8 +25,8 @@ Returns service liveness for container and deployment checks.
 
 ## Planned Endpoints
 
-- `/api/v1/auth/signup`
-- `/api/v1/auth/login`
-- `/api/v1/auth/refresh`
-- `/api/v1/conversations`
-- `/api/v1/messages/:id`
+- `POST /api/v1/auth/signup`
+- `POST /api/v1/auth/login`
+- `POST /api/v1/auth/refresh`
+- `GET /api/v1/conversations`
+- `GET /api/v1/messages/:id`

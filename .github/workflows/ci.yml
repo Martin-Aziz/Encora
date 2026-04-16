@@ -21,6 +21,12 @@ jobs:
       - name: Lint
         working-directory: frontend
         run: npm run lint
+      - name: Test
+        working-directory: frontend
+        run: npm test
+      - name: Build
+        working-directory: frontend
+        run: npm run build
 
   backend:
     runs-on: ubuntu-latest
@@ -32,3 +38,6 @@ jobs:
       - name: Test backend
         working-directory: backend
         run: go test ./...
+      - name: Build backend
+        working-directory: backend
+        run: go build ./cmd/api

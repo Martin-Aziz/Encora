@@ -12,6 +12,9 @@ frontend/.next
 frontend/node_modules
 frontend/coverage
 common/node_modules
+*.tsbuildinfo
+*.out
+*.tmp
 
 backend/bin
 backend/tmp

@@ -1,10 +1,16 @@
 services:
   database:
     image: postgres:16-alpine
+    restart: unless-stopped
     environment:
       POSTGRES_DB: encora
       POSTGRES_USER: encora
       POSTGRES_PASSWORD: encora
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U encora -d encora"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
     ports:
       - "5432:5432"
     volumes:
@@ -12,29 +18,41 @@ services:
 
   cache:
     image: redis:7-alpine
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
     ports:
       - "6379:6379"
 
   backend:
     build:
       context: ./backend
+    restart: unless-stopped
     environment:
+      APP_NAME: Encora API
       PORT: 8080
       LOG_LEVEL: info
     depends_on:
-      - database
-      - cache
+      database:
+        condition: service_healthy
+      cache:
+        condition: service_healthy
     ports:
       - "8080:8080"
 
   frontend:
     build:
       context: ./frontend
+    restart: unless-stopped
     environment:
       NEXT_PUBLIC_APP_URL: http://localhost:3000
       API_BASE_URL: http://localhost:8080
     depends_on:
-      - backend
+      backend:
+        condition: service_started
     ports:
       - "3000:3000"
 

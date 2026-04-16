@@ -17,10 +17,10 @@ The spec explicitly anchors the frontend on Next.js 14. The current scaffold the
 
 ## Backend Scope
 
-The backend currently exposes only the health endpoint.
+The backend still only exposes the health endpoint, but the application boundary now includes typed config, request IDs, structured logging, and a global error handler.
 
 ### Next Step
 
 - add authentication, conversation, and media routes
-- add structured logging and request validation middleware
 - wire Redis and PostgreSQL once the data model lands
+- add persistence repositories and service-layer abstractions when the first domain entities are introduced
