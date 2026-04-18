@@ -1,3 +1,4 @@
+import path from 'path';
 import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
@@ -7,7 +8,7 @@ export default defineConfig({
 	},
 	resolve: {
 		alias: {
-			'@encora/common': '../common/src'
+			'@encora/common': path.resolve(__dirname, '../common/src')
 		}
 	}
 });
